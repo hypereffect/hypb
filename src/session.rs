@@ -6,7 +6,7 @@
 //! `hello` goes out as soon as the transport opens.
 
 use crate::history::{Dir, History};
-use hyperb_core::hypereffect::client::Client;
+use hyperb_core::hypereffect::client::{Client, PickedFile};
 use hyperb_core::hypereffect::signals::{merge_patch, strip_local_map};
 use hyperb_core::hypereffect::{Action, LineBuffer, RendererMessage, Value};
 use hyperb_core::identity::Identity;
@@ -241,6 +241,23 @@ impl Session {
             }
             None => false,
         }
+    }
+
+    /// Picks `files` in the `file` control `id`, as a user would in a
+    /// renderer: sends their content, writes the bound signal and sends the
+    /// action of `onChange`, if it has one. Returns whether anything was
+    /// sent.
+    pub fn pick_files(&mut self, id: &str, files: Vec<PickedFile>) -> bool {
+        let lines = self.client.pick_files(id, files);
+        for url in self.client.take_opens() {
+            self.note(format!("{id}.onChange asks to open {url}"));
+        }
+        self.report();
+        let sent = !lines.is_empty();
+        for l in lines {
+            self.send(l);
+        }
+        sent
     }
 
     /// Prints the client's diagnostics, if asked to, or keeps them in

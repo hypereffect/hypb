@@ -11,9 +11,10 @@ name = "hypb"
 path = "src/main.rs"
 
 [dependencies]
-hyperb-core = { git = "https://github.com/hypereffect/hyperb", branch = "master", features = ["net", "iroh", "wasm"] }
+hyperb-core = { git = "https://github.com/hypereffect/hyperb", rev = "5dc976dd6ceba2fd7798b316fa5b0fec95eabb78", features = ["net", "iroh", "wasm"] }
 boa_engine = "0.22"
 clap = { version = "4.6", features = ["derive"] }
 ratatui = "0.30"
 unicode-width = "0.2"
 url = "2"
+

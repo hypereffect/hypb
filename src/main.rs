@@ -128,7 +128,11 @@ Examples:
     input(\"email\", \"a@b.c\");
     trigger(\"email\", \"onSubmit\");
     const m = wait(m => m.id == \"status\" && m.element.attrs.text != \"\");
-    print(m.element.attrs.text)'"
+    print(m.element.attrs.text)'
+  hypb run hyperb://example.com/app -e '
+    const receipt = upload(\"receipt.pdf\");
+    action(\"expense\", null, {expense: {receipt: [receipt]}})'
+  hypb run hyperb://example.com/app -e 'pick(\"receipt\", \"receipt.pdf\"); press(\"save\")'"
     };
 }
 
@@ -214,6 +218,12 @@ The script runs once the app has sent its interface and gone quiet. Its helpers:
   input(id, value)                    edits a control: writes its signal, runs onChange
   trigger(id, event)                  runs any handler, such as trigger(id, \"onSubmit\")
   write(path, value)                  writes a signal without sending anything
+  pick(id, files)                     picks files in a file control, as a user would:
+                                      sends their content, writes its signal, runs
+                                      onChange; returns the file objects it now holds
+  upload(file)                        sends a file's content without a control and
+                                      returns its file object {id, name, type, size},
+                                      to put in an action's signals or payload
   sleep(ms)                           waits, taking in what the app sends
   settle(ms = 300, max?)              waits until the app sends nothing for `ms` (at
                                       most `max`, --timeout by default); returns
@@ -227,6 +237,11 @@ payload, patch, open}. Each message reaches wait() already applied, so the
 other helpers show the state right after it. wait() throws after its timeout
 (--timeout by default) or if the session ends, and an uncaught exception
 fails the run.
+
+A file is a path (relative to the working directory), {path, name?, type?},
+or content made up in the script: {name, type?, text} or {name, type?,
+base64}. pick() takes one file or an array; an empty array clears the
+control.
 
 ",
     run_examples!()
@@ -407,6 +422,7 @@ fn main() -> ExitCode {
                 timeout: Duration::from_millis(timeout),
                 tree: look.opts(),
                 settle,
+                uploads: 0,
             };
             script::run(host, &src, path.as_deref())
         })(),

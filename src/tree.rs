@@ -91,7 +91,7 @@ pub fn describe(n: &ResolvedTree, client: &Client, opts: &Opts, interactive: boo
         Component::Card | Component::Dialog => parts.extend(s("title").map(q)),
         Component::Tab | Component::Button | Component::Checkbox => parts.extend(s("label").map(q)),
         Component::Input => parts.extend(s("label").or(s("placeholder")).map(q)),
-        Component::Select | Component::Slider | Component::Progress => {
+        Component::Select | Component::Slider | Component::Progress | Component::File => {
             parts.extend(s("label").map(q))
         }
         Component::List if n.children.is_empty() => {

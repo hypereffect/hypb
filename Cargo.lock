@@ -1219,7 +1219,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c54e03a951783e8b327515db3f2a2fd0e3bed362a96b066f341ce66ed49b4ead"
 dependencies = [
  "data-encoding",
- "syn 3.0.10",
+ "syn 1.0.109",
 ]
 
 [[package]]
@@ -2054,7 +2054,7 @@ dependencies = [
 [[package]]
 name = "hyperb-core"
 version = "0.1.0"
-source = "git+https://github.com/hypereffect/hyperb?branch=master#a95a3b9d84edafbee8c45a05b31acce9a601cb17"
+source = "git+https://github.com/hypereffect/hyperb?rev=5dc976dd6ceba2fd7798b316fa5b0fec95eabb78#5dc976dd6ceba2fd7798b316fa5b0fec95eabb78"
 dependencies = [
  "async-channel",
  "ed25519-dalek 2.2.0",
@@ -2078,9 +2078,9 @@ dependencies = [
 
 [[package]]
 name = "hypereffect"
-version = "0.7.0"
+version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "612c20ff6ff82b06426891d305ccd6808581bd740cc99583efeee7d2cdf80ec4"
+checksum = "3f97b771643f2aabb0d19b45dc3d8a20eac4ad970abbe0e6b739461c612ed74d"
 dependencies = [
  "cel",
  "serde",
@@ -4769,7 +4769,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.3",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
