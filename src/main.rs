@@ -31,7 +31,7 @@ use url::Url;
 #[derive(Parser)]
 #[command(
     name = "hypb",
-    version,
+    version = env!("HYPB_VERSION"),
     about = "Inspects and scripts hypereffect apps at hyperb:// addresses",
     long_about = "Inspects and scripts hypereffect apps at hyperb:// addresses.\n\n\
         Without a command, connects, sends the hello and prints every message the app \
